@@ -1,0 +1,22 @@
+# -*- coding: utf-8 -*-
+"""
+Vercel Entry Point for Xiao Xia
+"""
+import os
+import sys
+
+# 添加 modules 和 api 到路径
+sys.path.append(os.path.join(os.path.dirname(__file__), 'modules'))
+sys.path.append(os.path.join(os.path.dirname(__file__), 'api'))
+
+# 导入核心应用
+from core_engine import app  # 假设您的 core_engine.py 里定义了 app = FastAPI()
+
+# 如果需要挂载后台管理，可以在这里添加路由
+# from admin_dashboard_pro import app as admin_app
+# app.mount("/admin", admin_app)
+
+if __name__ == "__main__":
+    import uvicorn
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)
